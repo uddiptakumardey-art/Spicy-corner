@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spicy Corner</title>
+  <style>
+    body {font-family: Arial; margin:0; background:#fff8f0;}
+    .container {padding:20px; text-align:center;}
+    button {padding:10px 20px; margin:10px; border:none; background:#ff5722; color:white; border-radius:5px;}
+    .hidden {display:none;}
+  </style>
+</head>
+<body><!-- PAGE 1 --><div id="page1" class="container">
+  <h1>🌶️ Spicy Corner</h1>
+  <p>Simple • Tasty • Stylish</p>
+  <button onclick="nextPage(2)">View Menu</button>
+</div><!-- PAGE 2 MENU --><div id="page2" class="container hidden">
+  <h2>Menu</h2>
+  <label><input type="checkbox" value="100"> Chicken Roll ₹100</label><br>
+  <label><input type="checkbox" value="80"> Veg Roll ₹80</label><br>
+  <label><input type="checkbox" value="120"> Fried Rice ₹120</label><br>
+  <button onclick="calculateTotal()">Next</button>
+</div><!-- PAGE 3 TOTAL --><div id="page3" class="container hidden">
+  <h2>Your Order Total</h2>
+  <p id="total"></p>
+  <button onclick="nextPage(4)">Proceed</button>
+</div><!-- PAGE 4 ORDER METHOD --><div id="page4" class="container hidden">
+  <h2>Order Via</h2>
+  <button onclick="orderSMS()">SMS</button>
+  <button onclick="nextPage(5)">WhatsApp</button>
+</div><!-- PAGE 5 PAYMENT --><div id="page5" class="container hidden">
+  <h2>Payment</h2>
+  <button onclick="showQR()">Pay via QR</button>
+  <button onclick="alert('Cash on Delivery Selected')">Cash on Delivery</button>
+  <div id="qr" class="hidden">
+    <p>Scan QR Code:</p>
+    <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=payment" />
+  </div>
+</div><script>
+function nextPage(page){
+  document.querySelectorAll('.container').forEach(p=>p.classList.add('hidden'));
+  document.getElementById('page'+page).classList.remove('hidden');
+}
+
+function calculateTotal(){
+  let total = 0;
+  document.querySelectorAll('#page2 input:checked').forEach(item=>{
+    total += parseInt(item.value);
+  });
+  document.getElementById('total').innerText = "Total: ₹"+total;
+  nextPage(3);
+}
+
+function orderSMS(){
+  let total = document.getElementById('total').innerText;
+  window.location.href = "sms:1122334455?body=Order%20Details%20-"+total;
+}
+
+function showQR(){
+  document.getElementById('qr').classList.remove('hidden');
+}
+</script></body>
+</html>
